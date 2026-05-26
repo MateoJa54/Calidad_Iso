@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ComparadorPerfiles from '../components/interactive/ComparadorPerfiles.jsx';
+---
+
+<BaseLayout title="Comparador Entry vs Basic">
+  <section class="page-header">
+    <div class="container-custom">
+      <nav class="text-sm text-neutral-400 mb-6">
+        <a href="/" class="hover:text-neutral-700 transition-colors">Inicio</a>
+        <span class="mx-2">/</span>
+        <span class="text-neutral-700">Comparador</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-semibold text-neutral-900 mb-3">Entry vs Basic Profile</h1>
+      <p class="text-base text-neutral-600 max-w-3xl">Comparación detallada entre los dos perfiles de implementación del estándar ISO/IEC 29110.</p>
+    </div>
+  </section>
+
+  <section class="section-padding">
+    <div class="container-custom max-w-5xl">
+      <div class="mb-10">
+        <p class="text-lg text-neutral-600 leading-relaxed">
+          ISO/IEC 29110 define dos guías prácticas para VSEs: el <strong class="text-cyan-700">Entry Profile</strong> (para start-ups) 
+          y el <strong class="text-pink-700">Basic Profile</strong> (para VSEs maduras). Ambos comparten la misma filosofía pero difieren 
+          en nivel de formalidad y detalle.
+        </p>
+      </div>
+
+      <ComparadorPerfiles client:load />
+
+      <div class="mt-12 text-center bg-neutral-50 border border-neutral-200 rounded-xl p-8">
+        <h3 class="text-lg font-semibold text-neutral-900 mb-3">¿Quieres poner a prueba lo aprendido?</h3>
+        <p class="text-neutral-600 text-sm mb-6">Nuestro quiz cubre preguntas sobre ambos perfiles.</p>
+        <a href="/quiz" class="btn-primary">
+          Hacer el Quiz
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,6 @@
+[
+  { "nombre": "Mateo", "rol": "Líder técnico & Backend", "github": "https://github.com/mateo", "descripcion": "Arquitectura, setup de infraestructura y contenido del estándar.", "foto": "/images/team/mateo.jpg" },
+  { "nombre": "Mateo C", "rol": "Frontend Lead", "github": "https://github.com/mateoc", "descripcion": "Design system, componentes interactivos y experiencia de usuario.", "foto": "/images/team/mateoc.jpg" },
+  { "nombre": "Eduardo", "rol": "Frontend & QA", "github": "https://github.com/eduardo", "descripcion": "Páginas principales, contenido y pruebas de calidad.", "foto": "/images/team/eduardo.jpg" },
+  { "nombre": "Josué", "rol": "Contenido & Documentación", "github": "https://github.com/josue", "descripcion": "Redacción de contenido, quiz y documentación del proyecto.", "foto": "/images/team/josue.jpg" }
+]

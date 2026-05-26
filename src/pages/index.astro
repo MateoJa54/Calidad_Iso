@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { partes } from '../data/partes';
+---
+
+<BaseLayout title="Inicio">
+  <!-- Hero Section -->
+  <section class="border-b border-neutral-100">
+    <div class="container-custom py-14 md:py-20">
+      <div class="max-w-2xl">
+        <p class="text-xs font-semibold text-primary-600 mb-5 tracking-widest uppercase">Recurso educativo gratuito</p>
+        <h1 class="text-3xl md:text-4xl lg:text-[2.75rem] font-bold leading-[1.2] mb-3 text-neutral-900">
+          ISO/IEC 29110
+        </h1>
+        <p class="text-lg md:text-xl text-neutral-500 font-normal mb-6">Calidad de software para Very Small Entities</p>
+        <p class="text-base text-neutral-600 max-w-xl mb-8 leading-[1.8]">
+          Guía interactiva completa sobre el estándar internacional que permite a empresas 
+          de <strong class="text-neutral-900">hasta 25 personas</strong> implementar procesos de calidad 
+          adaptados a su realidad.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <a href="/estructura" class="btn-primary">
+            Explorar las 6 partes
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <a href="/introduccion" class="btn-secondary">
+            ¿Qué es ISO 29110?
+          </a>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="bg-neutral-50 rounded-lg border border-neutral-100 p-5 text-center">
+          <div class="text-2xl font-bold text-neutral-900">85%</div>
+          <div class="text-xs text-neutral-500 mt-1.5 leading-snug">de empresas de software son VSEs</div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg border border-neutral-100 p-5 text-center">
+          <div class="text-2xl font-bold text-neutral-900">25</div>
+          <div class="text-xs text-neutral-500 mt-1.5 leading-snug">personas máximo por VSE</div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg border border-neutral-100 p-5 text-center">
+          <div class="text-2xl font-bold text-neutral-900">$780K</div>
+          <div class="text-xs text-neutral-500 mt-1.5 leading-snug">USD ahorro documentado en 3 años</div>
+        </div>
+        <div class="bg-neutral-50 rounded-lg border border-neutral-100 p-5 text-center">
+          <div class="text-2xl font-bold text-neutral-900">6</div>
+          <div class="text-xs text-neutral-500 mt-1.5 leading-snug">partes del estándar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ¿Qué es ISO 29110? -->
+  <section class="section-padding">
+    <div class="container-custom">
+      <div class="max-w-3xl mx-auto mb-14 text-center">
+        <h2 class="text-2xl md:text-3xl font-semibold text-neutral-900 mb-4">
+          ¿Qué es ISO/IEC 29110?
+        </h2>
+        <p class="text-base text-neutral-600 leading-relaxed">
+          Es una serie de estándares internacionales que ayuda a empresas pequeñas de software 
+          a implementar procesos de calidad sin ahogarse en burocracia.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card p-7">
+          <div class="w-9 h-9 bg-red-50 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+          </div>
+          <h3 class="text-base font-semibold text-neutral-900 mb-2">El Problema</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">Los estándares existentes (ISO 12207, IEEE 15288) estaban diseñados para empresas grandes. Las VSEs no tenían nada adaptado a sus recursos limitados.</p>
+        </div>
+        <div class="card p-7">
+          <div class="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+          </div>
+          <h3 class="text-base font-semibold text-neutral-900 mb-2">La Solución</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">El WG24 creó ISO 29110: perfiles progresivos que se adaptan al tamaño de la empresa. De Entry (mínimo) a Advanced (máximo).</p>
+        </div>
+        <div class="card p-7">
+          <div class="w-9 h-9 bg-green-50 rounded-lg flex items-center justify-center mb-4">
+            <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </div>
+          <h3 class="text-base font-semibold text-neutral-900 mb-2">El Resultado</h3>
+          <p class="text-sm text-neutral-600 leading-relaxed">Empresas que adoptaron el estándar reportan hasta 40% menos defectos y ahorros documentados de $780K USD en 3 años.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Las 6 Partes -->
+  <section class="section-padding border-t border-neutral-100">
+    <div class="container-custom">
+      <div class="max-w-2xl mx-auto mb-12 text-center">
+        <h2 class="text-2xl md:text-3xl font-semibold text-neutral-900 mb-4">
+          Las 6 partes del estándar
+        </h2>
+        <p class="text-base text-neutral-600">
+          Cada parte cumple un rol específico en la estructura del estándar. Explóralas todas.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {partes.map((parte) => (
+          <a href={`/partes/${parte.slug}`} class="group card-interactive p-6 block">
+            <div class="flex items-start gap-4">
+              <div class="w-10 h-10 rounded-lg flex items-center justify-center shrink-0 text-white font-semibold text-xs" style={`background-color: ${parte.colorPrimario}`}>
+                {parte.orden}
+              </div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-2 mb-1.5">
+                  <span class={`text-xs font-medium px-2 py-0.5 rounded ${parte.tipo === 'Technical Report' ? 'bg-blue-50 text-blue-600' : 'bg-purple-50 text-purple-600'}`}>
+                    {parte.tipo === 'Technical Report' ? 'TR' : 'IS'}
+                  </span>
+                  {parte.disponibleGratis && (
+                    <span class="text-xs font-medium px-2 py-0.5 rounded bg-green-50 text-green-600">Gratis</span>
+                  )}
+                </div>
+                <h3 class="font-semibold text-neutral-900 group-hover:text-primary-600 transition-colors text-sm mb-0.5">
+                  {parte.nombre}
+                </h3>
+                <p class="text-xs text-neutral-400 font-mono">{parte.codigo}</p>
+                <p class="text-sm text-neutral-600 mt-2 line-clamp-2">{parte.descripcionCorta}</p>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <div class="text-center mt-10">
+        <a href="/estructura" class="btn-primary">
+          Ver mapa de relaciones
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section-padding">
+    <div class="container-custom">
+      <div class="bg-neutral-50 border border-neutral-100 rounded-lg p-8 md:p-12 text-center max-w-2xl mx-auto">
+        <h2 class="text-2xl font-semibold text-neutral-900 mb-3">¿Listo para aprender?</h2>
+        <p class="text-base text-neutral-600 max-w-xl mx-auto mb-8">
+          Pon a prueba tus conocimientos con nuestro quiz interactivo de 25 preguntas sobre todas las partes del estándar.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href="/quiz" class="btn-primary">
+            Hacer el Quiz
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+          <a href="/comparador" class="btn-secondary">
+            Comparar Entry vs Basic
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

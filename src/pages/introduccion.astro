@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Introducción a ISO/IEC 29110">
+  <!-- Hero -->
+  <section class="page-header">
+    <div class="container-custom">
+      <nav class="text-sm text-neutral-400 mb-6">
+        <a href="/" class="hover:text-neutral-700 transition-colors">Inicio</a>
+        <span class="mx-2">/</span>
+        <span class="text-neutral-700">Introducción</span>
+      </nav>
+      <h1 class="text-3xl md:text-4xl font-semibold text-neutral-900 mb-3">Introducción a ISO/IEC 29110</h1>
+      <p class="text-base text-neutral-600 max-w-3xl">Contexto histórico, problema que resuelve y beneficios documentados del estándar para Very Small Entities.</p>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section-padding">
+    <div class="container-custom max-w-4xl">
+      <!-- ¿Qué problema resuelve? -->
+      <div class="mb-16">
+        <h2 class="text-2xl font-semibold text-neutral-900 mb-6 flex items-center gap-3">
+          <span class="w-9 h-9 bg-red-50 rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"/></svg>
+          </span>
+          El problema que resuelve
+        </h2>
+        <div class="bg-red-50/50 border border-red-100 rounded-xl p-7 mb-6">
+          <p class="text-lg text-neutral-700 leading-relaxed">
+            Antes de 2011, los estándares internacionales de ingeniería de software — como 
+            <strong>ISO/IEC 12207</strong> (procesos del ciclo de vida del software) e 
+            <strong>ISO/IEC/IEEE 15288</strong> (ingeniería de sistemas) — fueron diseñados pensando 
+            en <strong>grandes organizaciones</strong> con cientos de empleados y recursos dedicados 
+            a la gestión de calidad.
+          </p>
+        </div>
+        <p class="text-neutral-600 leading-relaxed mb-4">
+          El resultado: el <strong>85% de las empresas de software a nivel mundial</strong> — que son 
+          organizaciones pequeñas de hasta 25 personas — se encontraban sin un estándar adaptado a 
+          su realidad de recursos limitados.
+        </p>
+        <p class="text-neutral-600 leading-relaxed">
+          Las VSEs enfrentaban un dilema: implementar estándares diseñados para empresas 100 veces 
+          más grandes (costoso, lento, ineficiente) o no usar ningún estándar (riesgoso, 
+          poco profesional, sin ventaja competitiva).
+        </p>
+      </div>
+
+      <!-- ¿Qué es una VSE? -->
+      <div class="mb-16">
+        <h2 class="text-2xl font-semibold text-neutral-900 mb-6 flex items-center gap-3">
+          <span class="w-9 h-9 bg-blue-50 rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          </span>
+          ¿Qué es una VSE?
+        </h2>
+        <div class="bg-neutral-50 border border-neutral-200 rounded-xl p-7">
+          <div class="text-center mb-6">
+            <div class="text-5xl font-bold text-primary-600 mb-1">≤ 25</div>
+            <p class="text-sm font-medium text-neutral-600">personas</p>
+          </div>
+          <p class="text-neutral-600 text-center max-w-2xl mx-auto mb-6">
+            Una <strong>VSE (Very Small Entity)</strong> es cualquier empresa, organización, 
+            departamento o proyecto de <strong>hasta 25 personas</strong>.
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+              <h4 class="font-semibold text-neutral-900 text-sm mb-2">Ejemplos de VSEs</h4>
+              <ul class="text-sm text-neutral-600 space-y-1">
+                <li>• Start-ups de tecnología</li>
+                <li>• Departamentos de TI internos</li>
+                <li>• Consultoras de software de nicho</li>
+                <li>• Equipos de proyectos independientes</li>
+              </ul>
+            </div>
+            <div class="bg-white rounded-lg p-4 border border-neutral-200">
+              <h4 class="font-semibold text-neutral-900 text-sm mb-2">Datos clave</h4>
+              <ul class="text-sm text-neutral-600 space-y-1">
+                <li>• 85% de empresas de software son VSEs</li>
+                <li>• Presentes en todos los países</li>
+                <li>• Desde 1 hasta 25 personas</li>
+                <li>• Cualquier industria o dominio</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Timeline Histórica -->
+      <div class="mb-16">
+        <h2 class="text-2xl font-semibold text-neutral-900 mb-6 flex items-center gap-3">
+          <span class="w-9 h-9 bg-purple-50 rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-purple-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          </span>
+          Historia del estándar
+        </h2>
+        
+        <div class="relative">
+          <!-- Timeline line -->
+          <div class="absolute left-6 top-0 bottom-0 w-px bg-neutral-200"></div>
+          
+          <!-- Timeline items -->
+          <div class="space-y-6">
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-neutral-800 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2005</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Creación del WG24</h4>
+                <p class="text-sm text-neutral-600 mt-1">ISO/IEC JTC1 SC7 crea el Working Group 24, específicamente para desarrollar estándares adaptados a VSEs.</p>
+              </div>
+            </div>
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-neutral-700 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2007</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Primeros borradores</h4>
+                <p class="text-sm text-neutral-600 mt-1">Se publican los primeros borradores (Working Drafts) y se inician pilotos en empresas de Canadá y otros países.</p>
+              </div>
+            </div>
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-neutral-700 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2011</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Publicación de Partes 2 y 5-1-2</h4>
+                <p class="text-sm text-neutral-600 mt-1">Se publican las primeras partes oficiales: el Framework (Parte 2) y la Guía del Perfil Basic (Parte 5-1-2) — la más utilizada.</p>
+              </div>
+            </div>
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-neutral-600 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2012</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Publicación del Entry Profile (5-1-1)</h4>
+                <p class="text-sm text-neutral-600 mt-1">Se publica la guía para el perfil de entrada, diseñada para start-ups y proyectos muy pequeños.</p>
+              </div>
+            </div>
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-neutral-600 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2015</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Assessment Guide (Parte 3)</h4>
+                <p class="text-sm text-neutral-600 mt-1">Se publica la guía de evaluación de conformidad, permitiendo auditorías formales bajo el estándar.</p>
+              </div>
+            </div>
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-neutral-500 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2016</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Overview actualizado (Parte 1)</h4>
+                <p class="text-sm text-neutral-600 mt-1">Se publica la versión actualizada de la Parte 1 con vocabulario revisado y conceptos consolidados.</p>
+              </div>
+            </div>
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-neutral-500 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2018</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Profile Specifications actualizado (4-1)</h4>
+                <p class="text-sm text-neutral-600 mt-1">Se publica la versión actualizada de las especificaciones del Generic Profile Group con mejoras basadas en implementaciones reales.</p>
+              </div>
+            </div>
+            <div class="relative flex gap-5 items-start">
+              <div class="w-11 h-11 bg-primary-600 rounded-full flex items-center justify-center text-white font-semibold text-xs shrink-0 z-10">2020+</div>
+              <div class="bg-white rounded-lg p-5 border border-neutral-200 flex-1">
+                <h4 class="font-semibold text-neutral-900 text-sm">Adopción mundial y casos de éxito</h4>
+                <p class="text-sm text-neutral-600 mt-1">Más de 30 países reportan implementaciones exitosas. Se documentan ahorros significativos y mejoras de calidad en papers académicos.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beneficios -->
+      <div class="mb-16">
+        <h2 class="text-2xl font-semibold text-neutral-900 mb-6 flex items-center gap-3">
+          <span class="w-9 h-9 bg-green-50 rounded-lg flex items-center justify-center">
+            <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+          </span>
+          Beneficios documentados
+        </h2>
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="text-3xl font-bold text-neutral-900 mb-2">40%</div>
+            <p class="text-neutral-700 font-medium text-sm">Reducción en defectos post-entrega</p>
+            <p class="text-xs text-neutral-500 mt-1">Fuente: Papers del Prof. Laporte, ETS Montreal</p>
+          </div>
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="text-3xl font-bold text-neutral-900 mb-2">30%</div>
+            <p class="text-neutral-700 font-medium text-sm">Mejora en cumplimiento de plazos</p>
+            <p class="text-xs text-neutral-500 mt-1">Fuente: Casos de estudio documentados</p>
+          </div>
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="text-3xl font-bold text-neutral-900 mb-2">$780K</div>
+            <p class="text-neutral-700 font-medium text-sm">USD ahorro documentado en 3 años</p>
+            <p class="text-xs text-neutral-500 mt-1">Fuente: Análisis de ROI (Laporte et al.)</p>
+          </div>
+          <div class="bg-neutral-50 rounded-xl p-6 border border-neutral-200">
+            <div class="text-3xl font-bold text-neutral-900 mb-2">30+</div>
+            <p class="text-neutral-700 font-medium text-sm">Países con implementaciones exitosas</p>
+            <p class="text-xs text-neutral-500 mt-1">Fuente: Reportes del WG24</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center bg-neutral-50 border border-neutral-200 rounded-xl p-8">
+        <h3 class="text-lg font-semibold text-neutral-900 mb-3">¿Quieres ver cómo se organizan las 6 partes?</h3>
+        <p class="text-neutral-600 mb-6">Explora el mapa visual interactivo de la estructura del estándar.</p>
+        <a href="/estructura" class="inline-flex items-center gap-2 bg-primary-600 text-white font-semibold px-8 py-4 rounded-xl hover:bg-primary-700 transition-all">
+          Ver estructura del estándar
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

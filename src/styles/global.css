@@ -1,0 +1,135 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply font-sans text-neutral-700 bg-white antialiased leading-relaxed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-neutral-900;
+  }
+}
+
+/* Container — plain CSS to avoid @apply responsive issues */
+.container-custom {
+  width: 100%;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .container-custom {
+    padding-left: 2.5rem;
+    padding-right: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .container-custom {
+    padding-left: 3rem;
+    padding-right: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-custom {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-16;
+  }
+
+  .page-header {
+    @apply border-b border-neutral-100 bg-white py-10;
+  }
+
+  .card {
+    @apply bg-white rounded-lg border border-neutral-200 shadow-sm;
+  }
+
+  .card-interactive {
+    @apply bg-white rounded-lg border border-neutral-200 shadow-sm transition-all duration-200 hover:shadow-md hover:border-neutral-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-primary-600 text-white font-medium px-7 py-3 rounded-lg hover:bg-primary-700 transition-colors text-sm shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border border-neutral-300 bg-white text-neutral-700 font-medium px-7 py-3 rounded-lg hover:bg-neutral-50 hover:border-neutral-400 transition-colors text-sm;
+  }
+
+  .prose-custom h2 {
+    @apply text-xl font-semibold text-neutral-900 mt-10 mb-4;
+  }
+
+  .prose-custom h3 {
+    @apply text-base font-semibold text-neutral-800 mt-8 mb-3;
+  }
+
+  .prose-custom h4 {
+    @apply text-sm font-semibold text-neutral-800 mt-6 mb-2;
+  }
+
+  .prose-custom p {
+    @apply text-neutral-600 leading-relaxed mb-4 text-sm;
+  }
+
+  .prose-custom ul {
+    @apply list-disc pl-6 space-y-1.5 mb-4 text-neutral-600 text-sm;
+  }
+
+  .prose-custom ol {
+    @apply list-decimal pl-6 space-y-1.5 mb-4 text-neutral-600 text-sm;
+  }
+
+  .prose-custom strong {
+    @apply text-neutral-900 font-semibold;
+  }
+
+  .prose-custom code {
+    @apply font-mono text-xs bg-neutral-100 px-1.5 py-0.5 rounded text-neutral-800;
+  }
+
+  .prose-custom blockquote {
+    @apply border-l-4 border-neutral-200 pl-4 text-neutral-500 my-4 text-sm;
+  }
+
+  .prose-custom table {
+    @apply w-full border-collapse my-6 text-sm;
+  }
+
+  .prose-custom th {
+    @apply bg-neutral-50 text-left p-2.5 font-medium text-neutral-700 border-b border-neutral-200 text-xs;
+  }
+
+  .prose-custom td {
+    @apply p-2.5 border-b border-neutral-100 text-neutral-600;
+  }
+}
+
+@media (min-width: 768px) {
+  .section-padding {
+    padding-top: 5rem;
+    padding-bottom: 5rem;
+  }
+  .page-header {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}

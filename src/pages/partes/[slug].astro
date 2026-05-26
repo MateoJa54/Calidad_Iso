@@ -1,0 +1,223 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { partes } from '../../data/partes';
+
+export function getStaticPaths() {
+  return partes.map((parte) => ({
+    params: { slug: parte.slug },
+    props: { parte },
+  }));
+}
+
+const { parte } = Astro.props;
+const parteIndex = partes.findIndex(p => p.slug === parte.slug);
+const prevParte = parteIndex > 0 ? partes[parteIndex - 1] : null;
+const nextParte = parteIndex < partes.length - 1 ? partes[parteIndex + 1] : null;
+---
+
+<BaseLayout title={`${parte.nombre} — ${parte.codigo}`}>
+  <!-- Hero -->
+  <section class="page-header">
+    <div class="container-custom">
+      <nav class="text-sm text-neutral-400 mb-6">
+        <a href="/" class="hover:text-neutral-700 transition-colors">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/estructura" class="hover:text-neutral-700 transition-colors">Estructura</a>
+        <span class="mx-2">/</span>
+        <span class="text-neutral-700">{parte.nombre}</span>
+      </nav>
+
+      <div class="flex items-center gap-3 mb-4">
+        <span class={`text-xs font-medium px-2.5 py-1 rounded ${parte.tipo === 'Technical Report' ? 'bg-blue-50 text-blue-600' : 'bg-purple-50 text-purple-600'}`}>
+          {parte.tipo}
+        </span>
+        {parte.disponibleGratis && (
+          <span class="text-xs font-medium px-2.5 py-1 rounded bg-green-50 text-green-600">
+            Disponible gratis
+          </span>
+        )}
+        <span class="text-xs font-medium px-2.5 py-1 rounded bg-neutral-100 text-neutral-500">
+          {parte.añoPublicacion}
+        </span>
+      </div>
+
+      <h1 class="text-3xl md:text-4xl font-semibold text-neutral-900 mb-2">{parte.nombre}</h1>
+      <p class="font-mono text-neutral-500 text-sm mb-3">{parte.codigo}</p>
+      <p class="text-base text-neutral-600 max-w-3xl">{parte.proposito}</p>
+
+      <!-- Quick actions -->
+      <div class="flex flex-wrap gap-3 mt-6">
+        {parte.urlDescargaOficial && (
+          <a href={parte.urlDescargaOficial} target="_blank" rel="noopener" class="btn-secondary text-xs">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            Descargar PDF oficial
+          </a>
+        )}
+        <a href={parte.urlFichaISO} target="_blank" rel="noopener" class="btn-secondary text-xs">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          Ver ficha ISO oficial
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Content -->
+  <section class="section-padding">
+    <div class="container-custom">
+      <div class="grid lg:grid-cols-4 gap-8">
+        <!-- Main content -->
+        <div class="lg:col-span-3">
+          <!-- Puntos clave -->
+          <div class="bg-neutral-50 rounded-xl p-6 md:p-8 mb-10 border border-neutral-200">
+            <h2 class="text-lg font-semibold text-neutral-900 mb-4 flex items-center gap-2">
+              <svg class="w-4 h-4 text-primary-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Puntos clave
+            </h2>
+            <ul class="space-y-3">
+              {parte.puntosClave.map((punto) => (
+                <li class="flex items-start gap-3">
+                  <div class="w-2 h-2 rounded-full mt-2 shrink-0" style={`background-color: ${parte.colorPrimario}`}></div>
+                  <span class="text-neutral-700">{punto}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Contenido principal -->
+          <div class="prose-custom mt-8">
+            {parte.contenido.split('\n\n').map((paragraph) => {
+              if (paragraph.startsWith('#### ')) {
+                return <h4 set:html={paragraph.replace('#### ', '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />;
+              } else if (paragraph.startsWith('### ')) {
+                return <h3 set:html={paragraph.replace('### ', '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />;
+              } else if (paragraph.startsWith('## ')) {
+                return <h2 set:html={paragraph.replace('## ', '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />;
+              } else if (paragraph.trim().startsWith('| ') && paragraph.includes('|---')) {
+                const lines = paragraph.trim().split('\n').filter(l => l.trim());
+                const headerLine = lines[0];
+                const dataLines = lines.slice(2);
+                const headers = headerLine.split('|').filter(c => c.trim()).map(c => c.trim());
+                const rows = dataLines.map(line => line.split('|').filter(c => c.trim()).map(c => c.trim()));
+                return (
+                  <div class="overflow-x-auto my-6">
+                    <table>
+                      <thead>
+                        <tr>
+                          {headers.map(h => <th>{h}</th>)}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rows.map(row => (
+                          <tr>
+                            {row.map(cell => <td set:html={cell.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')} />)}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              } else if (paragraph.startsWith('```')) {
+                return <pre class="bg-neutral-900 text-green-400 p-4 rounded-lg text-sm overflow-x-auto">{paragraph.replace(/```\w*\n?/, '').replace(/```$/, '')}</pre>;
+              } else if (paragraph.startsWith('- ') || paragraph.startsWith('* ')) {
+                const items = paragraph.split('\n').filter(l => l.trim());
+                return <ul>{items.map(item => <li set:html={item.replace(/^[-*] /, '').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/`(.*?)`/g, '<code>$1</code>')} />)}</ul>;
+              } else {
+                return <p set:html={paragraph.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/`(.*?)`/g, '<code>$1</code>').replace(/\n/g, '<br/>')} />;
+              }
+            })}
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-1">
+          <div class="sticky top-24 space-y-6">
+            <!-- Info card -->
+            <div class="bg-white rounded-xl border border-neutral-200 p-5">
+              <h3 class="font-bold text-neutral-900 mb-3">Información</h3>
+              <dl class="space-y-3 text-sm">
+                <div>
+                  <dt class="text-neutral-500">Código</dt>
+                  <dd class="font-mono font-semibold text-neutral-900">{parte.codigo}</dd>
+                </div>
+                <div>
+                  <dt class="text-neutral-500">Tipo</dt>
+                  <dd class="font-semibold text-neutral-900">{parte.tipo}</dd>
+                </div>
+                <div>
+                  <dt class="text-neutral-500">Año</dt>
+                  <dd class="font-semibold text-neutral-900">{parte.añoPublicacion}</dd>
+                </div>
+                <div>
+                  <dt class="text-neutral-500">Audiencia</dt>
+                  <dd class="text-neutral-700">{parte.audiencia.join(', ')}</dd>
+                </div>
+                <div>
+                  <dt class="text-neutral-500">Disponible gratis</dt>
+                  <dd class={`font-semibold ${parte.disponibleGratis ? 'text-green-700' : 'text-red-700'}`}>
+                    {parte.disponibleGratis ? 'Sí ✓' : 'No (de pago)'}
+                  </dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Partes relacionadas -->
+            <div class="bg-white rounded-xl border border-neutral-200 p-5">
+              <h3 class="font-bold text-neutral-900 mb-3">Partes relacionadas</h3>
+              <div class="space-y-2">
+                {parte.relacionConOtras.map((slug) => {
+                  const related = partes.find(p => p.slug === slug);
+                  if (!related) return null;
+                  return (
+                    <a href={`/partes/${related.slug}`} class="block p-3 rounded-lg hover:bg-neutral-50 border border-neutral-100 transition-colors">
+                      <div class="text-xs font-mono text-neutral-500">{related.codigo}</div>
+                      <div class="font-medium text-neutral-900 text-sm">{related.nombre}</div>
+                    </a>
+                  );
+                })}
+              </div>
+            </div>
+
+            <!-- Downloads -->
+            <div class="bg-white rounded-xl border border-neutral-200 p-5">
+              <h3 class="font-bold text-neutral-900 mb-3">Descargas</h3>
+              <div class="space-y-2">
+                {parte.urlDescargaOficial && (
+                  <a href={parte.urlDescargaOficial} target="_blank" rel="noopener" class="flex items-center gap-2 p-3 rounded-lg bg-primary-50 text-primary-700 hover:bg-primary-100 transition-colors text-sm font-medium">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3M3 17V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+                    PDF Oficial (gratis)
+                  </a>
+                )}
+                <a href={parte.urlFichaISO} target="_blank" rel="noopener" class="flex items-center gap-2 p-3 rounded-lg bg-neutral-50 text-neutral-700 hover:bg-neutral-100 transition-colors text-sm font-medium">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  Ficha ISO.org
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Navigation -->
+      <div class="border-t border-neutral-200 mt-16 pt-8 flex justify-between items-center">
+        {prevParte ? (
+          <a href={`/partes/${prevParte.slug}`} class="flex items-center gap-3 group">
+            <svg class="w-5 h-5 text-neutral-400 group-hover:text-primary-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            <div>
+              <div class="text-xs text-neutral-500">Anterior</div>
+              <div class="font-semibold text-neutral-900 group-hover:text-primary-700 transition-colors">{prevParte.nombre}</div>
+            </div>
+          </a>
+        ) : <div></div>}
+        {nextParte ? (
+          <a href={`/partes/${nextParte.slug}`} class="flex items-center gap-3 group text-right">
+            <div>
+              <div class="text-xs text-neutral-500">Siguiente</div>
+              <div class="font-semibold text-neutral-900 group-hover:text-primary-700 transition-colors">{nextParte.nombre}</div>
+            </div>
+            <svg class="w-5 h-5 text-neutral-400 group-hover:text-primary-600 transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+          </a>
+        ) : <div></div>}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
